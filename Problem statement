@@ -1,0 +1,57 @@
+PROBLEM STATEMENT
+In homes and other indoor spaces, the room temperature may increase without the user noticing it immediately. A fan that is operated only by manual switching may continue running when cooling is not needed, or may remain OFF when the room becomes warm. A simple system is therefore required to sense the surrounding temperature, show the readings clearly and switch a cooling fan according to a preset temperature level. Humidity is also monitored to provide additional information about the indoor environment.
+OBJECTIVES
+To measure the surrounding air temperature using a DHT11 sensor.
+To measure relative humidity and display it as a percentage.
+To use Arduino UNO as the main controller for processing sensor readings.
+To display temperature and humidity on a 16×2 LCD with an I2C interface.
+To switch the 5V DC fan ON or OFF according to a programmed temperature threshold, when the fan driver circuit is connected.
+To develop a low-cost prototype related to the Smart Home and Consumer Electronics theme
+PROPOSED SOLUTION
+The proposed system uses a DHT11 sensor to sense room temperature and humidity. The sensor sends digital data to the Arduino UNO. The Arduino processes the readings and sends the values to a 16×2 LCD through an I2C LCD interface board. When the measured temperature reaches the threshold programmed in the Arduino, the controller operates the 5V DC fan through a suitable switching driver. When the temperature falls below the set level, the fan is switched OFF. The threshold can be changed in the program.
+The I2C LCD interface board has four connections: GND, VCC, SDA and SCL. The small blue adjustment screw on this board is used to set LCD contrast. If a separate 10K potentiometer is used with a parallel LCD connection, it can also be used for contrast adjustment; it is not required for the usual four-wire I2C connection.
+Power-supply note: the LCD and Arduino logic require a regulated supply suitable for their ratings. A 5V fan must receive a suitable regulated 5V supply. If the available adapter output is 12V, it must not be connected directly to the 5V fan; use a correctly rated 12V-to-5V buck converter or a separate regulated 5V supply. The fan should be switched through a suitable transistor/MOSFET driver, not directly from an Arduino I/O pin.
+TECHNOLOGIES AND TOOLS USED
+Arduino UNO: the microcontroller development board that reads sensor data, processes the values and controls the display and fan logic.
+DHT11 sensor: measures ambient temperature and relative humidity and sends digital readings to the Arduino.
+16×2 LCD display: displays the temperature and humidity values in readable text and numbers.
+I2C LCD interface (HW-61 / PCF8574 type): reduces LCD wiring to power, ground, SDA and SCL connections.
+10K potentiometer, if used in the parallel-LCD arrangement: adjusts LCD contrast. The I2C board itself commonly includes a small contrast trimmer.
+5V DC fan: provides airflow when the temperature threshold is reached.
+Breadboard and jumper wires: used to make temporary electrical connections during prototyping.
+Regulated power supply / adapter: supplies the required power. A 12V source needs a suitable 5V regulator for 5V loads.
+Fan switching driver (transistor or logic-level MOSFET) and protection component: allows the Arduino to control the fan safely.
+Arduino IDE: used to write, compile and upload the program to the Arduino UNO
+METHODOLOGY / WORKFLOW
+Power ON the system using the appropriate regulated power supply.
+The DHT11 sensor senses the surrounding air temperature and humidity.
+The sensor sends its digital readings to the Arduino UNO.
+The Arduino reads and processes the temperature and humidity values.
+The Arduino sends the readings to the 16×2 LCD through the I2C interface.
+The program compares the measured temperature with the preset threshold.
+If the temperature reaches the threshold, the Arduino activates the fan driver and the 5V fan turns ON.
+When the temperature falls below the programmed OFF condition, the Arduino deactivates the driver and the fan turns OFF.
+The sensor reading and display process continues while the system is powered
+IMPLEMENTATION AND PROJECT OUTPUT
+The prototype is assembled using an Arduino UNO, DHT11 sensor, breadboard, 16×2 LCD with I2C interface, 5V DC fan and suitable power and fan-driver circuitry. The DHT11 data line is connected to a digital input pin of the Arduino. The I2C LCD uses the Arduino UNO SDA and SCL lines (A4 and A5 on the standard UNO R3), along with 5V and GND. The fan control signal is connected to a suitable driver input.
+Example display format:
+TEMP: 28 °C     HUMIDITY: 65 %
+The displayed values above are an illustration only; actual readings depend on the room conditions. The fan response depends on the temperature threshold set in the uploaded program. The project should be demonstrated only after checking the fan voltage, regulated supply and driver connections.
+RESULTS AND APPLICATIONS
+The prototype is designed to show the measured ambient temperature and humidity on the LCD. It can also provide automatic fan operation based on the programmed temperature threshold, provided the fan driver and regulated power circuit are implemented correctly. The system offers a simple way to observe indoor environmental conditions.
+Smart homes: indoor temperature monitoring and automatic fan operation.
+Classrooms: observing room temperature during occupied hours.
+Small offices and indoor workspaces: basic environmental monitoring.
+Home storage areas: observing temperature and humidity conditions.
+Laboratories: educational demonstration of sensor-based monitoring.
+This prototype measures surrounding air conditions. It is not a medical device and does not measure a person's body temperature or certify that medicines are stored within approved conditions.
+FUTURE SCOPE
+Add Wi-Fi using an ESP32 or a suitable Wi-Fi module for mobile monitoring.
+Create a mobile application to view temperature, humidity and fan status.
+Store readings over time for monitoring and analysis.
+Add a buzzer or notification when temperature exceeds a selected limit.
+Use a more accurate sensor, such as DHT22 or another suitable temperature and humidity sensor.
+Add adjustable temperature settings and fan-speed control using an appropriate driver.
+Improve the enclosure and power management for a safer and more reliable home prototype.
+CONCLUSION
+The Smart Temperature and Humidity Monitoring System with Automatic Fan Control is a simple prototype under the Smart Home and Consumer Electronics theme. It uses a DHT11 sensor to measure surrounding temperature and humidity, an Arduino UNO to process the readings, and an I2C-based 16×2 LCD to display the values. With a correctly rated power supply and fan driver, the system can switch a 5V DC fan according to a programmed temperature threshold. The project demonstrates the basic use of sensors, microcontrollers and automation in a smart-home application.
