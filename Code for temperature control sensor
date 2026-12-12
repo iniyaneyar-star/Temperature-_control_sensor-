@@ -1,0 +1,65 @@
+#include <LiquidCrystal.h>
+#include <DHT.h>
+
+#define DHTPIN 7
+#define DHTTYPE DHT11
+#define FAN_PIN 9
+
+DHT dht(DHTPIN, DHTTYPE);
+
+// LCD: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() {
+  lcd.begin(16, 2);
+  dht.begin();
+  pinMode(FAN_PIN, OUTPUT);
+  digitalWrite(FAN_PIN, LOW);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temp & Humidity");
+  lcd.setCursor(0, 1);
+  lcd.print("Fan Control");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float hum = dht.readHumidity();
+
+  // If sensor fails, show error
+  if (isnan(temp) || isnan(hum)) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error!");
+    lcd.setCursor(0, 1);
+    lcd.print("Check DHT11");
+    delay(2000);
+    return;
+  }
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temp: ");
+  lcd.print(temp);
+  lcd.print((char)223); // degree symbol
+  lcd.print("C   ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Hum: ");
+  lcd.print(hum);
+  lcd.print("%  ");
+
+  // Fan ON if temp > 30C
+  if (temp > 30) {
+    digitalWrite(FAN_PIN, HIGH);
+    lcd.setCursor(11, 1);
+    lcd.print("FAN:ON");
+  } else {
+    digitalWrite(FAN_PIN, LOW);
+    lcd.setCursor(11, 1);
+    lcd.print("FAN:OFF");
+  }
+
+  delay(2000);
+}
